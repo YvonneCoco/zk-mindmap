@@ -1,0 +1,9 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!zettelkasten.isEmpty()'
+views:
+  - type: zk-overview
+    name: Zettelkasten Overview
+  - type: zk-mindmap
+    name: Zettelkasten Mindmap

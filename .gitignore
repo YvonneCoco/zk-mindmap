@@ -1,0 +1,19 @@
+# Local agent instructions
+/AGENTS.md
+/docs/Checklist.md
+/docs/Release-Procedure.md
+
+# Dependencies and generated build output
+/node_modules/
+/main.js
+*.map
+
+# Local plugin data and root-level installation archives
+data.json
+/*.zip
+
+# Editor and operating-system files
+.vscode/
+.idea/
+*.iml
+.DS_Store
