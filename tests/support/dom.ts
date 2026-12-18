@@ -32,6 +32,7 @@ export class TestElement {
 	empty() { for (const child of this.children) child.parent = null; this.children = []; this.textContent = ''; }
 	remove() { if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this); this.parent = null; }
 	setText(text: string) { this.textContent = text; }
+	setCssStyles(styles: Record<string, string>) { Object.assign(this.style, styles); }
 	addClass(cls: string) { this.classes.add(cls); }
 	removeClass(cls: string) { this.classes.delete(cls); }
 	setAttribute(name: string, value: string) { this.attributes.set(name, value); }

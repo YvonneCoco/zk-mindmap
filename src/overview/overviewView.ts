@@ -1,4 +1,4 @@
-import { type HoverParent, type HoverPopover, type BasesPropertyId, type QueryController } from 'obsidian';
+import { setIcon, type HoverParent, type HoverPopover, type BasesPropertyId, type QueryController } from 'obsidian';
 import type ZkMindMapPlugin from '../main';
 import { ManagedBasesView } from '../ui/managedBasesView';
 import { compareZkId, compareZkRootId } from '../zkParser';
@@ -138,8 +138,6 @@ export class ZkOverviewView extends ManagedBasesView implements HoverParent {
 			...this.visibleProperties.map(property => ({ key: property, label: this.config.getDisplayName(property), property })),
 		];
 		const table = this.wrap.createEl('table', { cls: 'zk-table' });
-		table.style.tableLayout = 'fixed';
-		table.style.minWidth = '100%';
 		const updateTableWidth = () => {
 			table.style.width = `${columns.reduce((width, column) => width + (this.columnWidths.get(column.key) ?? defaultColumnWidth(column)), 0)}px`;
 		};
@@ -176,8 +174,6 @@ export class ZkOverviewView extends ManagedBasesView implements HoverParent {
 		const th = row.createEl('th', { text: '' });
 		th.addClass(column.fixed ? 'zk-fixed-column-header' : 'zk-dynamic-column-header');
 		if (column.fixedBoundary) th.addClass('zk-fixed-column-end');
-		th.style.cursor = 'pointer';
-		th.style.position = 'relative';
 		th.style.width = `${this.columnWidths.get(column.key) ?? defaultColumnWidth(column)}px`;
 		const fullLabel = column.fullLabel ?? column.label;
 		const interactionHint = column.fixed ? 'Fixed column; click to sort' : 'Drag to reorder; click to sort';
@@ -187,7 +183,7 @@ export class ZkOverviewView extends ManagedBasesView implements HoverParent {
 		if (column.fixed) {
 			const indicator = heading.createSpan({ cls: 'zk-fixed-column-indicator' });
 			indicator.setAttribute('aria-hidden', 'true');
-			indicator.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
+			setIcon(indicator, 'lock');
 		}
 		const label = heading.createSpan({
 			cls: 'zk-column-label',

@@ -75,7 +75,7 @@ export function renderMindmap({ scope, wrap, index, root, settings, applied, onN
 	let currentIndex = index;
 	let currentApplied = applied;
 	const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg') as SVGElement;
-	svg.style.width = '100%'; svg.style.height = '100%';
+	svg.setAttribute('class', 'zk-mindmap-svg');
 	wrap.appendChild(svg);
 	wrap.style.setProperty('--zk-color-selected', settings.colorSelected);
 	wrap.style.setProperty('--zk-color-error', settings.colorError);
@@ -100,7 +100,7 @@ export function renderMindmap({ scope, wrap, index, root, settings, applied, onN
 	scope.register(() => clearTimeout(fitTimer));
 
 	const tooltip = wrap.createDiv('zk-tooltip');
-	tooltip.style.display = 'none';
+	tooltip.addClass('zk-hidden');
 	const nodeFromTarget = (target: EventTarget | null): ZkNode | undefined => {
 		const element = target as Element | null;
 		const encoded = element?.closest?.('[data-zkkey]')?.getAttribute('data-zkkey');
@@ -120,14 +120,14 @@ export function renderMindmap({ scope, wrap, index, root, settings, applied, onN
 	registerSvgEvent('pointermove', event => {
 		const node = nodeFromTarget(event.target);
 		const text = node ? getNodeTooltip(node, settings.tooltipFields) : '';
-		if (!text) { tooltip.style.display = 'none'; return; }
+		if (!text) { tooltip.addClass('zk-hidden'); return; }
 		tooltip.setText(text);
-		tooltip.style.display = 'block';
+		tooltip.removeClass('zk-hidden');
 		const rect = wrap.getBoundingClientRect();
 		tooltip.style.left = `${event.clientX - rect.left + 14}px`;
 		tooltip.style.top = `${event.clientY - rect.top + 14}px`;
 	});
-	registerSvgEvent('mouseleave', () => { tooltip.style.display = 'none'; });
+	registerSvgEvent('mouseleave', () => { tooltip.addClass('zk-hidden'); });
 
 	return {
 		update(nextIndex, nextRoot, nextApplied, revealFocus) {

@@ -13,7 +13,7 @@ export default tseslint.config(
             parserOptions: {
                 projectService: {
                     allowDefaultProject: [
-                        'eslint.config.js',
+                        'eslint.config.mts',
                         'manifest.json'
                     ]
                 },
@@ -47,10 +47,8 @@ export default tseslint.config(
             "@typescript-eslint/no-floating-promises": "off",
             "@typescript-eslint/no-misused-promises": "off",
             "@typescript-eslint/no-deprecated": "off",
-            "obsidianmd/no-static-styles-assignment": "off",
             "obsidianmd/ui/sentence-case": "off",
             "obsidianmd/settings-tab/no-manual-html-headings": "off",
-            "@microsoft/sdl/no-inner-html": "off",
             "no-irregular-whitespace": "off",
             "@typescript-eslint/no-unused-vars": "off",
         }

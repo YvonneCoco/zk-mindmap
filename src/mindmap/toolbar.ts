@@ -1,4 +1,4 @@
-import { Component, setTooltip } from 'obsidian';
+import { Component, setIcon, setTooltip } from 'obsidian';
 import type { ToolbarPosition, ZkMindMapSettings } from '../settings';
 import { getNoteCount } from '../tree/treeIndex';
 import type { TreeIndex, ZkNode } from '../tree/types';
@@ -10,22 +10,10 @@ const MIN_HORIZONTAL_WIDTH = 680;
 const TOOLBAR_LAYOUTS = ['top', 'bottom', 'left-bottom', 'right-bottom'] as const;
 type ToolbarLayout = typeof TOOLBAR_LAYOUTS[number];
 
-/*!
- * Lucide refresh-cw icon: https://lucide.dev/icons/refresh-cw
- * ISC License — Copyright (c) 2026 Lucide Icons and Contributors
- * Permission to use, copy, modify, and/or distribute this software for any
- * purpose with or without fee is hereby granted, provided that the above
- * copyright notice and this permission notice appear in all copies.
- * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
- * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
- * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
- */
-// The SVG is bundled into main.js; no icon is fetched by the plugin at runtime.
-const REFRESH_ICON = '<svg class="zk-toolbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>';
+function setVisible(element: HTMLElement, visible: boolean): void {
+	if (visible) element.removeClass('zk-hidden');
+	else element.addClass('zk-hidden');
+}
 
 export function resolveToolbarLayout(position: ToolbarPosition, paneWidth: number, horizontalWidth = MIN_HORIZONTAL_WIDTH): ToolbarLayout {
 	return position === 'auto' ? (paneWidth < horizontalWidth ? 'left-bottom' : 'top') : position;
@@ -92,15 +80,15 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 	const searchWrap = toolbar.createDiv('zk-search-wrap');
 	const searchBtn = searchWrap.createEl('button', { cls: 'zk-toolbar-btn zk-icon-btn' });
 	setTooltip(searchBtn, 'Focus Mode');
-	searchBtn.innerHTML = '<svg class="zk-toolbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+	setIcon(searchBtn, 'search');
 	const searchInput = searchWrap.createEl('input', { cls: 'zk-search-input' }) as HTMLInputElement;
 	searchInput.type = 'text';
 	searchInput.placeholder = 'Search by filename or Zettelkasten ID';
 	searchInput.value = ui.searchQuery;
-	searchInput.style.display = ui.searchInputVisible ? 'block' : 'none';
+	setVisible(searchInput, ui.searchInputVisible);
 	if (ui.searchSelected) searchInput.dataset.selected = '1';
 	const dropdown = searchWrap.createDiv('zk-search-dropdown');
-	dropdown.style.display = 'none';
+	setVisible(dropdown, false);
 
 	const afterSlider = toolbar.createEl('input', { cls: 'zk-slider' }) as HTMLInputElement;
 	afterSlider.type = 'range'; afterSlider.min = '0'; afterSlider.max = String(SLIDER_MAX);
@@ -115,7 +103,7 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 		cls: 'zk-toolbar-btn zk-icon-btn zk-refresh-btn',
 	});
 	setTooltip(refreshBtn, 'Click: Apply Selection and Update\nDouble-click: Refresh All', { classes: ['zk-refresh-tooltip'] });
-	refreshBtn.innerHTML = REFRESH_ICON;
+	setIcon(refreshBtn, 'refresh-cw');
 
 	const horizontalWidth = Math.max(MIN_HORIZONTAL_WIDTH, Number(toolbar.scrollWidth) + 16 || 0);
 	const updateLayout = () => {
@@ -159,7 +147,7 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 		beforeSlider.value = sliderValue(state.pending.before);
 		afterSlider.value = sliderValue(state.pending.after);
 		afterLabel.setText(`↓${afterSlider.value === String(SLIDER_MAX) ? 'MAX' : afterSlider.value}`);
-		dropdown.style.display = 'none';
+		setVisible(dropdown, false);
 		searchInput.removeClass('zk-search-nomatch');
 		syncPendingControls();
 	};
@@ -172,7 +160,7 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 	scope.registerDomEvent(searchBtn, 'click', () => {
 		if (!ui.searchInputVisible) {
 			ui.searchInputVisible = true;
-			searchInput.style.display = 'block';
+			setVisible(searchInput, true);
 			searchInput.focus();
 			syncPendingControls();
 			return;
@@ -194,18 +182,18 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 		syncPendingControls();
 		const query = searchInput.value.trim();
 		if (!query) {
-			dropdown.style.display = 'none';
+			setVisible(dropdown, false);
 			searchInput.removeClass('zk-search-nomatch');
 			return;
 		}
 		const results = searchNodes(currentIndex, query);
 		if (!results.length) {
-			dropdown.style.display = 'none';
+			setVisible(dropdown, false);
 			searchInput.addClass('zk-search-nomatch');
 			return;
 		}
 		searchInput.removeClass('zk-search-nomatch');
-		dropdown.style.display = 'block';
+		setVisible(dropdown, true);
 		for (const result of results) {
 			const item = dropdown.createDiv('zk-search-item');
 			item.setText(getSearchLabel(result));
@@ -220,7 +208,7 @@ export function renderMindmapToolbar({ scope, wrap, index, state, ui, settings, 
 		if (match) applySelection(match);
 	});
 	scope.registerDomEvent(wrap.ownerDocument, 'click', event => {
-		if (!searchWrap.contains(event.target as Node)) dropdown.style.display = 'none';
+		if (!searchWrap.contains(event.target as Node)) setVisible(dropdown, false);
 	});
 	let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 	scope.register(() => { if (refreshTimer !== null) clearTimeout(refreshTimer); });

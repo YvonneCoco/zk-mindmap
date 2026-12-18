@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 — release candidate
+## 0.1.1 — unreleased
+
+- Address community review errors by moving static styles to CSS and using Obsidian icons instead of direct HTML insertion.
+- Update the official Obsidian lint rules and compatible versions of several transitive dependencies.
+
+## 0.1.0
 
 - Add Zettelkasten Mindmap and Zettelkasten Overview as Bases views.
 - Group equivalent and duplicate ZK IDs into a shared display branch while retaining per-file search, preview, and opening.
@@ -14,4 +19,4 @@
 - Clarify Community, GitHub release and source-build installation paths, and document that manual updates preserve `data.json` settings.
 - License original project code under GPL-3.0-only and retain the licenses and notices for third-party material.
 
-This version has not yet been published. The minimum Obsidian version is 1.10.3, based on API and dependency checks; it has not been directly tested on that version. The plugin has been tested on Obsidian 1.13.7. The release installation check remains before the public release. A target-vault performance study is optional follow-up work, not a release gate.
+The minimum Obsidian version is 1.10.3, based on API and dependency checks; it has not been directly tested on that version. The plugin has been tested on Obsidian 1.13.7. A target-vault performance study is optional follow-up work.

@@ -45,6 +45,7 @@ export class Plugin extends Component { async saveData(_data: unknown) {} }
 export class PluginSettingTab {}
 export class Setting {}
 export class TFile {}
+export function setIcon(element: TestElement, icon: string) { element.setAttribute('data-icon', icon); }
 export function setTooltip(element: TestElement, text: string, options?: { classes?: string[] }) {
 	element.setAttribute('aria-label', text);
 	if (options?.classes) element.setAttribute('data-tooltip-classes', options.classes.join(' '));

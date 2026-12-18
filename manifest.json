@@ -1,7 +1,7 @@
 {
 	"id": "zk-mindmap",
 	"name": "Zettelkasten Mindmap",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"minAppVersion": "1.10.3",
 	"description": "Explore Zettelkasten notes as a mind map and sortable tree overview in Bases.",
 	"author": "YvonneCoco",
